@@ -42,8 +42,9 @@ The collection is **additive**. Folders are independent. A docking skill, a meta
 | [`biosim journal finder/biosim-journal-finder.skill`](biosim%20journal%20finder/) | `biosim-journal-finder` | Shortlists and verifies target journals for biomolecular simulation and computational structural biology manuscripts (MD, free energy, docking, ML potentials, structure-prediction benchmarks). Checks fee model (diamond OA, APC, waivers), PubMed, Scopus/SJR, and WoS/JCR per journal, marks each claim verified or not, and offers a relaxation ladder when the filter intersection is empty. |
 | [`Shiny-Dashboard/shiny-dashboard-builder/`](Shiny-Dashboard/) | `shiny-dashboard-builder` | Builds, extends, debugs, or explains R Shiny apps and dashboards from a bundled catalog of about 170 RStudio Shiny examples (layouts, widgets, reactivity, plots, tables, upload/download, modules, dynamic UI, plot brushing, async, custom JavaScript), modernised to bslib and current Shiny idioms. Includes three starter templates (explorer dashboard, modular tabs, upload-and-report) and `scripts/check_app.R`, which smoke-tests the finished app headlessly. A packaged copy (`shiny-dashboard-builder.skill`) and the skill-creator eval workspace sit beside it. |
 | [`cooccurrence-benchmark/`](cooccurrence-benchmark/) | `cooccurrence-benchmark` | Co-occurrence and avoidance of histone marks (or any binary features) across one or more tables, with mandatory rigor guardrails: unit-of-row check first, degenerate-column filtering, two-sided Fisher exact tests with odds ratios and exact confidence intervals, one Benjamini-Hochberg family per source, a simulation-based software check, and honest labelling of curation-effort correlations. Needs scipy and statsmodels. The skill cites a reference implementation, `stats_core.py`, that is not in this folder yet. |
+| [`pubpeer/`](pubpeer/) | `pubpeer` | Post-publication peer review helper. Given a DOI, title, or manuscript text, searches `site:pubpeer.com` for existing threads and summarises flagged concerns (image duplication, statistical anomalies, data availability, methods) with links, or drafts an objective PubPeer comment that cites specific figures and tables and avoids speculating on intent or alleging misconduct. Needs a web search tool for the lookup step. |
 
-These are **current deposits**, not a closed catalogue. Drop another folder at the root (or inside a family directory) when a new method is ready. The transcriptomics protocol, the Alzheimer pipeline, the equations app, the PRD generator, the DDI checker, the journal finder, the Shiny builder, and the co-occurrence benchmark all arrived after the first holdings; none required a new install mechanism. The next skill will be the same.
+These are **current deposits**, not a closed catalogue. Drop another folder at the root (or inside a family directory) when a new method is ready. The transcriptomics protocol, the Alzheimer pipeline, the equations app, the PRD generator, the DDI checker, the journal finder, the Shiny builder, the co-occurrence benchmark, and the PubPeer helper all arrived after the first holdings; none required a new install mechanism. The next skill will be the same.
 
 **Packaged deposits.** `drug-interaction-check` and `biosim-journal-finder` are stored as `.skill` files (`shiny-dashboard-builder` also ships one, but its unpacked folder is tracked too, so it needs no unzip), which are zip archives holding `<skill-name>/SKILL.md` plus a `references/` folder. Agents do not read inside the zip, so unzip them before installing (see Method B).
 
@@ -93,7 +94,9 @@ Bioinformatics-Skills/
 │   │                                       scripts/ (build_catalog.R, check_app.R), evals/
 │   ├── shiny-dashboard-builder.skill    ← packaged zip of the same skill
 │   └── shiny-dashboard-builder-workspace/ ← skill-creator eval iterations and reports
-└── cooccurrence-benchmark/              ← statistics guardrails
+├── cooccurrence-benchmark/              ← statistics guardrails
+│   └── SKILL.md
+└── pubpeer/                             ← research integrity / post-publication review
     └── SKILL.md
 ```
 
@@ -217,6 +220,9 @@ ln -s "$REPO/Shiny-Dashboard/shiny-dashboard-builder" \
 
 # Co-occurrence and avoidance benchmark
 ln -s "$REPO/cooccurrence-benchmark" "$SKILLS_HOME/cooccurrence-benchmark"
+
+# PubPeer post-publication review helper
+ln -s "$REPO/pubpeer" "$SKILLS_HOME/pubpeer"
 
 # Packaged skills: unzip straight into the skills directory
 # (each archive already contains its own <skill-name>/ folder)
